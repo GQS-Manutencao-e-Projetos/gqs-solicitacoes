@@ -12,7 +12,7 @@
 </main><script>
 const URL_BASE='https://wmrntizerxvxoturdqjs.supabase.co',KEY='sb_publishable_ZXmyHWz9lUa4HQ47Ny-Wxg_eDTJlzkB';
 const $=id=>document.getElementById(id);
-const colunas=[['protocolo','Protocolo'],['criado_em','Data'],['nome','Nome'],['telefone','Telefone'],['unidade','Unidade'],['tipo','Tipo'],['marca','Marca'],['capacidade','Capacidade'],['patrimonio','Patrimônio'],['localizacao','Local'],['defeitos','Defeitos'],['outro_defeito','Detalhes'],['urgencia','Urgência'],['status','Status']];
+const colunas=[['protocolo','Protocolo'],['criado_em','Data'],['nome','Nome'],['telefone','Telefone'],['unidade','Unidade'],['tipo','Tipo'],['marca','Marca'],['capacidade','Capacidade'],['patrimonio','Nº de série'],['localizacao','Local'],['defeitos','Defeitos'],['outro_defeito','Detalhes'],['urgencia','Urgência'],['status','Status']];
 let dados=[],visiveis=[],token='';const fotos={};
 async function verFotos(p){const h={apikey:KEY,Authorization:'Bearer '+token};$('msg').textContent='Carregando fotos...';try{const r=await fetch(URL_BASE+'/storage/v1/object/list/fotos',{method:'POST',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({prefix:p,limit:10})});if(!r.ok)throw 0;const urls=[];for(const a of await r.json()){const f=await fetch(URL_BASE+'/storage/v1/object/authenticated/fotos/'+p+'/'+a.name,{headers:h});if(!f.ok)throw 0;urls.push(URL.createObjectURL(await f.blob()))}fotos[p]=urls;mostrar();if(!urls.length)$('msg').textContent='Nenhuma foto encontrada em '+p}catch(e){$('msg').textContent='Não foi possível carregar as fotos.'}}
 const valor=(r,c)=>c==='criado_em'?new Date(r[c]).toLocaleString('pt-BR'):Array.isArray(r[c])?r[c].join(', '):String(r[c]??'');
